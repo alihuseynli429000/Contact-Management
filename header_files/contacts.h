@@ -18,12 +18,25 @@ typedef struct{
 } Address;
 
 typedef struct {
-    Name name;
-    char phone[PHONE];
     char email[EMAIL];
+    Name name;
     char job[NAME];
-    Address adress;
+    Address address;
+    char phone[PHONE];
     Category category;
+    int id;
 } Contact;
+
+typedef struct {
+    Contact *items;
+    int count;
+    int capacity;
+} ListofContacts;
+
+void list_in(ListofContacts *list);
+void list_add(ListofContacts *list, Contact c);
+void list_remove(ListofContacts *list, Contact c);
+void list_free(ListofContacts *list);
+void print_contact(Contact *c);
 
 #endif
