@@ -34,8 +34,8 @@ typedef struct {
 } ListofContacts;
 
 void list_in(ListofContacts *list);
-void list_add(ListofContacts *list, Contact c);
-void list_remove(ListofContacts *list, Contact c);
+int list_add(ListofContacts *list, Contact c);
+int list_remove(ListofContacts *list, int id);
 void list_free(ListofContacts *list);
 void print_contact(Contact *c);
 
