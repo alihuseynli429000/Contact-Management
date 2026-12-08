@@ -2,6 +2,7 @@
 #define CONTACTS_H
 
 #define NAME 30
+#define ADDRESS 60
 #define PHONE 20
 #define EMAIL 50
 
@@ -14,7 +15,7 @@ typedef struct{
 typedef struct{
     char country[NAME];
     char city[NAME];
-    char street[NAME];
+    char street[ADDRESS];
 } Address;
 
 typedef struct {
