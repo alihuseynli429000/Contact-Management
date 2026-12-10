@@ -3,7 +3,7 @@
 
 #define NAME 30
 #define ADDRESS 60
-#define PHONE 20
+#define PHONE 30
 #define EMAIL 50
 
 typedef enum {FAMILY=1, COLLEAGUE, FRIEND, CUSTOMER, OTHER} Category;
