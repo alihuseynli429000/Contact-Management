@@ -9,7 +9,7 @@ void list_in(ListofContacts *list) {  /*starts an empty list for the xontacts*/
 }
 
 int list_add(ListofContacts *list, Contact c) { /*adds new contact, if no room, grow sit*/
-    if (list->count==list->capacity) {
+    if (list->count==list->capacity) { /*if there's no capacity left, create a new capacity.*/
         int new_cap;
         Contact *newarray; /*address of the new array*/
         if(list->capacity==0) {
@@ -17,20 +17,20 @@ int list_add(ListofContacts *list, Contact c) { /*adds new contact, if no room, 
         } else {
             new_cap=list->capacity*2;
         }
-        newarray= malloc(new_cap*sizeof(Contact));
-        if(newarray==NULL) return 0;
+        newarray= malloc(new_cap*sizeof(Contact)); /*memory allocation asking for room. sizeof(Contact is how many bites Contact uses.  )*/
+        if(newarray==NULL) return 0; /*malloc returns NULL if there's no room, therefore return 0*/
 
-        for(int i=0;i<list->count;i++) {
+        for(int i=0;i<list->count;i++) { /*copying attributes from items to newarray*/
             newarray[i]= list->items[i];
         }
-        if(list->items!=NULL) {
+        if(list->items!=NULL) { /*after we copied everything from items to newarray, items should be empty, if not, free it*/
             free(list->items);
         }
-        list->items = newarray;
-        list->capacity = new_cap;
+        list->items = newarray; /*using everything we copied inside of newarray*/
+        list->capacity = new_cap; /*if there's new room given, make it known.*/
     }
-    list->items[list->count]=c;
-    list->count++;
+    list->items[list->count]=c; /*write everything back to Contact*/
+    list->count++; /*increment count by 1*/
     return 1;
         
 }
@@ -55,5 +55,6 @@ void print_contact(Contact *c){ /*prints a contact*/
     printf("City: %30s\n", c->address.city);
     printf("Street: %60s\n", c->address.street);
     printf("Phone number: %30s\n", c->phone);
-    printf("Category: (1 for FAMILY, 2 for )")
+    printf("Category: (1 for FAMILY, 2 for COLLEAGUE, 3 for FRIEND, 4 for CUSTOMER, 5 for OTHER)");
+    printf("ID: %d\n", c->id);
 }
