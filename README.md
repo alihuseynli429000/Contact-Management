@@ -1,1 +1,1 @@
-This is the first day of the project
+I've created header and main files for contacts, garbage input, and storage. I will handle every sort of wrong inputs inside of the garbage input files read from the user. for instance wrong phone number(eg. +994 83-234-23-34), wrong email type(eg. isuhd^^^f@mailmail.com) etc. I'm using 7 attributes for my main Contact struct with nested structs such as address and name. I used enums for the type of contact user saves whether it's a family member a coworker a friend etc. 
