@@ -57,5 +57,14 @@ bool IsvalidPhone(char *s) {
         int len = strlen(s);
         int r=0;
         if(len>0 && s[0]=='+') r++;
-        
+        int d=len-r;
+        if(d!=12) return false;
+        for(int i=r; i<len; i++) {
+            if(!isdigit(s[i])) return false;
+        }
+        if (s[r] != '9' || s[r+1] != '9' || s[r+2] != '4') return false;
+        int q=(s[r+3]-'0')*10+(s[r+4]-'0');
+        if(q!=50 && q!=51 && q!=10 && q!=55 && q!=99 && q!=70 && q!=77 && q!=60) return false;
+
+        return true;
 }
