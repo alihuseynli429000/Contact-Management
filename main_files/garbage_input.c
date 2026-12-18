@@ -68,3 +68,13 @@ bool IsvalidPhone(char *s) {
 
         return true;
 }
+
+bool IsvalidEmail(char *s) {
+    int at=-1;
+    for(int i=0; s[i]!='\0'; i++) {
+        if (s[i]==' ') return false;
+        if (s[i]=='@') {
+            if (at!=-1) return false;
+        }
+    }
+}
