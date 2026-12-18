@@ -70,11 +70,41 @@ bool IsvalidPhone(char *s) {
 }
 
 bool IsvalidEmail(char *s) {
+    int len=strlen(s);
     int at=-1;
+    int d=-1;
     for(int i=0; s[i]!='\0'; i++) {
         if (s[i]==' ') return false;
+
         if (s[i]=='@') {
             if (at!=-1) return false;
+            at=i; /*memorize the position*/
+        }
+
+        if(s[i]=='.') {
+            if(i==0 || s[i-1]=='.') return false; /*can't start with a dot*/
+            d=i; /*memorize the position*/
         }
     }
+    if(at<1 || d<=at+1 || d==len-1) return false; /*both of these lines are for if there's nothign between @ and . because there should be*/
+    if(s[at-1]=='.' || s[at+1]=='.') return false;
+
+    return true;
 }
+
+void read_phone(char *prompt, char *buf, int size) {
+    while(1) {
+        read_text(prompt,buf,size);
+        if(IsvalidPhone(buf)) return;
+        printf("Invalid phone number or format. It should be like the following: 994551231212 or with a +\n");
+    }
+}
+
+void read_email(char *prompt, char *buf, int size) {
+    while(1) {
+        read_text(prompt,buf,size);
+        if(IsvalidEmail(buf)) return;
+        printf("Invalid email or format. It should be like the following ali@mail.com.\n");
+    }
+}
+
