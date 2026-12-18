@@ -104,7 +104,7 @@ void read_email(char *prompt, char *buf, int size) {
     while(1) {
         read_text(prompt,buf,size);
         if(IsvalidEmail(buf)) return;
-        printf("Invalid email or format. It should be like the following ali@mail.com.\n");
+        printf("Invalid email or format. It should be like the following ali@gmail.com.\n");
     }
 }
 
